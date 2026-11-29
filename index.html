@@ -1,7 +1,428 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Choretle</title><link rel="stylesheet" href="style.css"></head><body><main><nav><a href="./">Choretle</a><a href="privacy.html">Privacy</a><a href="support.html">Support</a></nav>
-<h1>Choretle</h1>
-<p class="muted">Chores, kept score of.</p>
-<p>Make a card for each chore your household does, tap it when it's done, and see who is ahead this month. Share a team with the people you live with, and it stays in sync through iCloud.</p>
-<p><a href="privacy.html">Privacy policy</a> · <a href="support.html">Support</a></p>
-</main></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Choretle — Housework, noticed. Private chore tracker for iPhone</title>
+<meta name="description" content="Choretle is a private chore tracker for iPhone. Tap when something's done and the invisible work of running a home gets noticed — for one person or a whole household. No accounts, no ads, no analytics.">
+<link rel="canonical" href="https://choretle.app/">
+<meta name="theme-color" content="#FFFAEE">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="img/appicon.svg" type="image/svg+xml">
+<link rel="icon" href="img/icon-512.png" type="image/png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<!-- On release day: uncomment the Smart App Banner, and turn the .store spans into links (see the note at the bottom of this file). -->
+<!-- <meta name="apple-itunes-app" content="app-id=6711357287"> -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Choretle">
+<meta property="og:url" content="https://choretle.app/">
+<meta property="og:title" content="Choretle — Housework, noticed.">
+<meta property="og:description" content="A private chore tracker for iPhone. Tap when something's done, and the work that keeps a home running stops going unseen.">
+<meta property="og:image" content="https://choretle.app/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Choretle app icon beside the words: Housework, noticed.">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MobileApplication",
+  "name": "Choretle",
+  "url": "https://choretle.app/",
+  "image": "https://choretle.app/img/icon-512.png",
+  "operatingSystem": "iOS",
+  "applicationCategory": "LifestyleApplication",
+  "description": "A private chore tracker for iPhone. Tap a card when something's done; Choretle keeps a record of the work that keeps a home running, learns what's due next, and can be shared with the people you live with."
+}
+</script>
+<style>
+:root{--paper:#FFFAEE;--white:#fff;--ink:#3A1A0E;--ink2:#4E2E1F;--muted:#6B4A3A;--eyebrow:#8A4B12;--gold:#FFC93C;--line:#EFE4D2;
+  --serif:ui-serif,"New York",Georgia,"Times New Roman",serif;--sans:-apple-system,BlinkMacSystemFont,system-ui,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--ink)}a:hover{color:#000}
+img{display:block}
+.serif{font-family:var(--serif)}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+.eyebrow{margin:0 0 14px;font-size:14px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--eyebrow)}
+h1,h2,h3{font-family:var(--serif);font-weight:900;margin:0}
+h2{font-size:clamp(36px,4.4vw,52px);line-height:1.04;letter-spacing:-1.2px;margin-bottom:22px}
+.lead{font-size:19px;line-height:1.55;color:var(--ink2);margin:0 0 20px}
+.mark{background:linear-gradient(transparent 58%,var(--gold) 58%,var(--gold) 92%,transparent 92%);padding:0 4px;margin:0 -4px}
+.split{display:flex;flex-wrap:wrap;align-items:center;gap:72px 80px}
+.split.rev{flex-wrap:wrap-reverse}
+.split>.text{flex:1 1 460px;min-width:0}
+.split>.art{flex:0 1 auto;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:14px;position:relative}
+section{padding:112px 0}
+.band-white{background:var(--white)}
+.band-ink{background:var(--ink);color:var(--paper)}
+.band-ink .eyebrow{color:var(--gold)}
+.band-ink .lead{color:#F1E4D3}
+.band-gold{background:var(--gold)}
+
+/* Header */
+.site-header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-top:22px;padding-bottom:22px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand span{font-family:var(--serif);font-size:28px;font-weight:900;letter-spacing:-.5px}
+.site-header nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;font-size:15px;font-weight:500}
+.site-header nav a{text-decoration:none}
+.pill{background:var(--ink);color:var(--paper);padding:11px 18px;border-radius:999px;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+
+/* Hero */
+.hero{padding:40px 0 104px}
+.hero h1{font-size:clamp(60px,8vw,112px);line-height:.96;letter-spacing:-2.5px}
+.hero .lead{font-size:21px;line-height:1.5;max-width:560px;margin-top:30px}
+.ctas{margin-top:36px;display:flex;flex-wrap:wrap;align-items:center;gap:22px}
+.store{display:inline-flex;flex-direction:column;justify-content:center;background:var(--ink);color:var(--paper);text-decoration:none;border-radius:14px;padding:10px 22px;min-height:56px}
+.store small{font-size:12px;line-height:1.1}
+.store b{font-size:22px;font-weight:600;line-height:1.1}
+a.store:hover{color:var(--paper);background:#000}
+
+/* Questions */
+.qgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.q{border:1px solid var(--line);border-radius:24px;padding:26px;display:flex;flex-direction:column;justify-content:space-between;gap:32px;min-height:220px}
+.q p{margin:0;font-family:var(--serif);font-size:26px;line-height:1.15;font-weight:700}
+.answer{display:flex;align-items:center;gap:12px;font-size:15px;line-height:1.35}
+.answer strong{display:block}.answer span{color:var(--muted)}
+.dot{width:36px;height:36px;border-radius:50%;background:var(--t);display:flex;align-items:center;justify-content:center;flex:none}
+.dot img{width:20px;height:20px}
+
+/* Chore cards (the app's ChoreCardFace) */
+.cards{flex:1 1 520px;min-width:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.ccard{height:128px;padding:14px;border-radius:18px;background:color-mix(in srgb,var(--t) 12%,transparent);border:1px solid color-mix(in srgb,var(--t) 28%,transparent);display:flex;flex-direction:column;justify-content:space-between}
+.ccard .top{display:flex;justify-content:space-between;align-items:flex-start}
+.ccard .ic{width:42px;height:42px;border-radius:50%;background:var(--t);display:flex;align-items:center;justify-content:center}
+.ccard .ic img{width:23px;height:23px}
+.ccard .pts{height:24px;background:#fff;border-radius:999px;padding:0 10px;font-size:14px;font-weight:700;color:var(--k);display:flex;align-items:center;font-variant-numeric:tabular-nums}
+.ccard .name{font-size:18px;font-weight:600}
+.ccard.add{background:none;border:1.5px dashed rgba(58,26,14,.45)}
+.ccard.add .ic{background:rgba(58,26,14,.12);font-size:24px}
+.ccard.add .name{color:var(--muted)}
+
+.thanks{position:absolute;right:-48px;top:712px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:10px 14px;display:flex;align-items:center;gap:10px;box-shadow:0 10px 30px rgba(58,26,14,.12);font-size:14px;line-height:1.3}
+.thanks .dot{width:30px;height:30px}.thanks .dot img{width:16px;height:16px}
+.thanks strong{display:block}.thanks span{color:var(--muted)}
+.nolist{list-style:none;margin:36px 0 0;padding:0;display:flex;flex-direction:column;gap:18px;font-size:18px}
+.nolist li{display:flex;gap:14px;align-items:baseline}
+.nolist b{font-family:var(--serif);font-weight:900;color:#A15C00}
+.hint{margin:0;font-size:15px;color:var(--muted)}
+
+/* Privacy */
+.policy-wrap{max-width:980px}
+.policy{margin:0;font-family:var(--serif);font-size:clamp(28px,3.6vw,46px);line-height:1.22;font-weight:600;letter-spacing:-.5px}
+.band-gold .eyebrow{color:var(--ink);margin-bottom:22px}
+
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px;padding-top:44px;padding-bottom:60px;font-size:15px;color:var(--muted)}
+footer .brand span{font-size:20px}
+footer nav{display:flex;gap:24px}
+
+/* ---------- Phone mockups ---------- */
+.phone{width:360px;height:760px;padding:10px;border-radius:58px;background:#141416;font-family:var(--sans);color:#111114;flex:none}
+.screen{position:relative;width:340px;height:740px;border-radius:48px;overflow:hidden;background:#fff}
+.island{position:absolute;z-index:5;top:11px;left:50%;margin-left:-52px;width:104px;height:30px;border-radius:20px;background:#000}
+.ph-top{padding-top:52px}
+.ph-bar{display:flex;align-items:center;justify-content:space-between;padding:0 14px}
+.ph-chip{height:38px;padding:0 16px;border-radius:999px;background:#F2F2F5;display:flex;align-items:center;font-size:15px}
+.ph-round{width:38px;height:38px;border-radius:50%;background:#F2F2F5;display:flex;align-items:center;justify-content:center}
+.ph-title{font-size:16px;font-weight:600}
+.tl{padding:14px 16px 0 6px}
+.tl-head{display:flex;justify-content:space-between;align-items:baseline;padding:10px 0 0 10px}
+.tl-head:first-child{padding-top:0}
+.tl-head b{font-family:var(--serif);font-size:21px}
+.tl-head span{font-size:12px;color:#6E6E76}
+.tl-row{display:flex;align-items:center;gap:8px;height:52px}
+.tl-time{width:62px;text-align:right;font-size:11.5px;color:#6E6E76;font-variant-numeric:tabular-nums}
+.tl-dot{width:28px;height:28px;flex:none;border-radius:50%;background:var(--t);display:flex;align-items:center;justify-content:center}
+.tl-dot img{width:15px;height:15px}
+.tl-row.due .tl-dot{background:color-mix(in srgb,var(--t) 45%,transparent);border:2px dashed var(--t)}
+.tl-what{flex:1;min-width:0;line-height:1.2}
+.tl-what b{display:block;font-size:15px;font-weight:600}
+.tl-what span{font-size:13px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.you{color:#0063D1}.other{color:#B85A00}
+.tl-row.due .tl-what b,.tl-row.due .tl-what span{color:#8A8A92}
+.tl-row.due .tl-what span{font-size:11.5px}
+.tl-pts{font-size:15px;font-weight:700}
+.tl-log{padding:5px 12px;border-radius:999px;background:#EDEDF1;color:#0063D1;font-size:14px;font-weight:600}
+.tl-now{display:flex;align-items:center;gap:8px;height:30px}
+.tl-now .tl-time{color:#E5322D;font-weight:700;font-size:12px}
+.tl-now i{width:9px;height:9px;border-radius:50%;background:#E5322D;margin:0 9px}
+.tl-now s{flex:1;height:2px;background:#E5322D}
+
+.ph-btn{width:38px;height:38px;border-radius:50%;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.08);display:flex;align-items:center;justify-content:center}
+.ph-word{font-family:var(--serif);font-size:27px;font-weight:900;letter-spacing:-.5px}
+.ph-hello{padding:18px 16px 0;text-align:center;font-family:var(--serif)}
+.ph-hello b{display:block;font-size:28px}
+.ph-hello span{font-size:14px;color:#6E6E76}
+.ph-grid{padding:20px 14px 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ph-card{position:relative;height:94px;padding:10px 11px;border-radius:16px;background:color-mix(in srgb,var(--t) 14%,transparent);border:1px solid color-mix(in srgb,var(--t) 28%,transparent);display:flex;flex-direction:column;justify-content:space-between;align-items:stretch;text-align:left;cursor:pointer;font:inherit;color:#111114;transition:transform .12s ease}
+.ph-card:active{transform:scale(.96)}
+.ph-card:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.ph-card .top{display:flex;justify-content:space-between;align-items:flex-start}
+.ph-card .ic{width:34px;height:34px;border-radius:50%;background:var(--t);display:flex;align-items:center;justify-content:center}
+.ph-card .ic img{width:19px;height:19px}
+.ph-card .pts{background:#fff;border-radius:999px;padding:2px 8px;font-size:13px;font-weight:700;color:var(--k);font-variant-numeric:tabular-nums}
+.ph-card .name{font-size:15px;font-weight:600;letter-spacing:-.2px}
+.ph-card.add{cursor:default;background:none;border:1.5px dashed rgba(17,17,20,.5)}
+.ph-card.add .ic{background:rgba(17,17,20,.16);font-size:22px;line-height:1}
+.ph-card.add .name{color:#6E6E76}
+.rise{position:absolute;right:16px;top:34px;font-size:18px;font-weight:800;color:var(--k);pointer-events:none;animation:rise .9s ease-out forwards}
+@keyframes rise{0%{opacity:0;transform:translateY(6px)}20%{opacity:1}100%{opacity:0;transform:translateY(-34px)}}
+.bounce{animation:bounce .45s ease-out}
+@keyframes bounce{0%,100%{transform:scale(1)}40%{transform:scale(1.22)}70%{transform:scale(.94)}}
+
+.lock{height:100%;padding:70px 12px 0;color:#fff;text-align:center;background:#3A1A0E}
+.lock .date{margin:0;font-size:16px;font-weight:600;opacity:.9}
+.lock .clock{margin:0;font-family:ui-rounded,var(--sans);font-size:86px;font-weight:700;line-height:1;letter-spacing:-2px}
+.notes{margin-top:40px;display:flex;flex-direction:column;gap:8px;text-align:left}
+.note{background:rgba(255,255,255,.88);color:#111114;border-radius:22px;padding:11px 13px;display:flex;gap:10px}
+.note img{width:34px;height:34px;flex:none}
+.note div{flex:1;min-width:0;font-size:13.5px;line-height:1.32}
+.note .row{display:flex;justify-content:space-between;gap:6px}
+.note .row span{color:#55555C;font-size:12px;flex:none}
+.note p{margin:0;color:#2A2A30}
+
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rise,.bounce{animation:none}.rise{display:none}}
+@media (max-width:700px){section{padding:80px 0}.wrap{padding:0 20px}.thanks{position:static}}
+@media (max-width:430px){.phone{zoom:.82}.cards{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header class="wrap site-header">
+  <a class="brand" href="./"><img src="img/appicon.svg" alt="" width="36" height="36"><span>Choretle</span></a>
+  <nav aria-label="Main">
+    <a href="#how">How it works</a>
+    <a href="#privacy">Privacy</a>
+    <a href="support.html">Support</a>
+    <span class="pill">Coming soon</span>
+  </nav>
+</header>
+
+<main>
+<!-- Hero -->
+<section class="hero">
+  <div class="wrap split">
+    <div class="text">
+      <p class="eyebrow">Private chore tracking for iPhone</p>
+      <h1>Housework, <span class="mark">noticed.</span></h1>
+      <p class="lead">Tap a card when something's done. Choretle keeps a private record of the work that keeps a home running — the dishes, the laundry, the call to the plumber — so none of it goes unseen. For one person or a whole household.</p>
+      <div class="ctas">
+        <span class="store"><small>Coming soon to the</small><b>App Store</b></span>
+        <a href="#privacy">Our privacy policy is two sentences →</a>
+      </div>
+    </div>
+    <div class="art">
+      <figure class="phone" style="margin:0" aria-label="Choretle's timeline: a day of chores logged by you and Jo, with the ones still due marked">
+        <div class="screen">
+          <div class="island"></div>
+          <div class="ph-top">
+            <div class="ph-bar"><span class="ph-chip">Done</span><span class="ph-title">Timeline</span><span class="ph-round"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111114" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span></div>
+            <div class="tl">
+              <div class="tl-head"><b>Yesterday</b><span>You 10 · Jo 16</span></div>
+              <div class="tl-row" style="--t:#0A84FF"><span class="tl-time">6:27 PM</span><span class="tl-dot"><img src="img/cook.svg" alt=""></span><span class="tl-what"><b>Cook dinner</b><span class="other">Jo</span></span><span class="tl-pts">+8</span></div>
+              <div class="tl-row" style="--t:#00B8A5"><span class="tl-time">9:38 PM</span><span class="tl-dot"><img src="img/dishes.svg" alt=""></span><span class="tl-what"><b>Dishes</b><span class="other">Jo</span></span><span class="tl-pts">+5</span></div>
+              <div class="tl-head"><b>Today</b><span>You 13 · Jo 13</span></div>
+              <div class="tl-row" style="--t:#6155F5"><span class="tl-time">7:07 AM</span><span class="tl-dot"><img src="img/dog.svg" alt=""></span><span class="tl-what"><b>Walk the dog</b><span class="you">You</span></span><span class="tl-pts">+5</span></div>
+              <div class="tl-row due" style="--t:#FF8D28"><span class="tl-time">~9:00 AM</span><span class="tl-dot"><img src="img/plants.svg" alt=""></span><span class="tl-what"><b>Water plants</b><span>Usually around 9 AM · not logged yet</span></span><span class="tl-log">Log</span></div>
+              <div class="tl-row" style="--t:#CB30E0"><span class="tl-time">10:11 AM</span><span class="tl-dot"><img src="img/laundry.svg" alt=""></span><span class="tl-what"><b>Laundry</b><span class="you">You</span></span><span class="tl-pts">+8</span></div>
+              <div class="tl-row due" style="--t:#0A84FF"><span class="tl-time">~11:00 AM</span><span class="tl-dot"><img src="img/vacuum.svg" alt=""></span><span class="tl-what"><b>Vacuum</b><span>Usually around 11 AM · not logged yet</span></span><span class="tl-log">Log</span></div>
+              <div class="tl-row" style="--t:#0A84FF"><span class="tl-time">6:25 PM</span><span class="tl-dot"><img src="img/cook.svg" alt=""></span><span class="tl-what"><b>Cook dinner</b><span class="other">Jo</span></span><span class="tl-pts">+8</span></div>
+              <div class="tl-row" style="--t:#6155F5"><span class="tl-time">7:17 PM</span><span class="tl-dot"><img src="img/dog.svg" alt=""></span><span class="tl-what"><b>Walk the dog</b><span class="other">Jo</span></span><span class="tl-pts">+5</span></div>
+              <div class="tl-row due" style="--t:#00B8A5"><span class="tl-time">~9:00 PM</span><span class="tl-dot"><img src="img/dishes.svg" alt=""></span><span class="tl-what"><b>Dishes</b><span>Usually around 9 PM · not logged yet</span></span><span class="tl-log">Log</span></div>
+              <div class="tl-now"><span class="tl-time">10:02 PM</span><i></i><s></s></div>
+            </div>
+          </div>
+        </div>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- Questions -->
+<section class="band-white">
+  <div class="wrap">
+    <h2 style="max-width:760px;margin-bottom:12px">Every home asks these. Choretle has the answers.</h2>
+    <p class="lead" style="max-width:620px;margin-bottom:56px;color:var(--muted)">Because logging something is one tap, the record keeps itself.</p>
+    <div class="qgrid">
+      <div class="q"><p>When did I last water the plants?</p><div class="answer"><span class="dot" style="--t:#FF8D28"><img src="img/plants.svg" alt=""></span><span><strong>4 days ago</strong><span>Usually every 4 days</span></span></div></div>
+      <div class="q"><p>Has the dog been walked this morning?</p><div class="answer"><span class="dot" style="--t:#6155F5"><img src="img/dog.svg" alt=""></span><span><strong>Yes, at 7:07 AM</strong><span>Logged by you</span></span></div></div>
+      <div class="q"><p>Did anyone call the plumber back?</p><div class="answer"><span class="dot" style="--t:#E0245E"><img src="img/wrench.svg" alt=""></span><span><strong>Jo did, Tuesday</strong><span>4:12 PM</span></span></div></div>
+      <div class="q"><p>Are the bins going out tonight?</p><div class="answer"><span class="dot" style="--t:#00B5C8"><img src="img/bins.svg" alt=""></span><span><strong>Usually Monday evenings</strong><span>Not done yet this week</span></span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Invisible work -->
+<section>
+  <div class="wrap split">
+    <div class="text" style="flex-basis:440px">
+      <p class="eyebrow">Not just housework</p>
+      <h2>The invisible work counts too.</h2>
+      <p class="lead" style="margin:0">The calls, the forms, the follow-ups. Make a card for dealing with the contractor, booking the dentist, sorting the school forms — the work nobody notices until it isn't done.</p>
+    </div>
+    <div class="cards">
+      <div class="ccard" style="--t:#E0245E;--k:#B0164A"><span class="top"><span class="ic"><img src="img/wrench.svg" alt=""></span><span class="pts">+15</span></span><span class="name">Deal with the contractor</span></div>
+      <div class="ccard" style="--t:#6155F5;--k:#4A3FD6"><span class="top"><span class="ic"><img src="img/calendar.svg" alt=""></span><span class="pts">+5</span></span><span class="name">Book the dentist</span></div>
+      <div class="ccard" style="--t:#00B8A5;--k:#00796D"><span class="top"><span class="ic"><img src="img/forms.svg" alt=""></span><span class="pts">+8</span></span><span class="name">School forms</span></div>
+      <div class="ccard add"><span class="ic" aria-hidden="true">+</span><span class="name">Whatever needs doing</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- Points as thanks -->
+<section class="band-white">
+  <div class="wrap split rev">
+    <div class="art">
+      <figure class="phone" style="margin:0" aria-label="The same timeline, shared: everything you and Jo logged, side by side">
+        <div class="screen">
+          <div class="island"></div>
+          <div class="ph-top">
+            <div class="ph-bar"><span class="ph-chip">Done</span><span class="ph-title">Timeline</span><span class="ph-round"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111114" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span></div>
+            <div class="tl">
+              <div class="tl-head"><b>Tuesday</b><span>You 13 · Jo 23</span></div>
+              <div class="tl-row" style="--t:#6155F5"><span class="tl-time">7:02 AM</span><span class="tl-dot"><img src="img/dog.svg" alt=""></span><span class="tl-what"><b>Walk the dog</b><span class="you">You</span></span><span class="tl-pts">+5</span></div>
+              <div class="tl-row" style="--t:#00B5C8"><span class="tl-time">8:15 AM</span><span class="tl-dot"><img src="img/bins.svg" alt=""></span><span class="tl-what"><b>Take out bins</b><span class="other">Jo</span></span><span class="tl-pts">+3</span></div>
+              <div class="tl-row" style="--t:#E0245E"><span class="tl-time">4:12 PM</span><span class="tl-dot"><img src="img/wrench.svg" alt=""></span><span class="tl-what"><b>Deal with the contractor</b><span class="other">Jo</span></span><span class="tl-pts">+15</span></div>
+              <div class="tl-row" style="--t:#0A84FF"><span class="tl-time">6:40 PM</span><span class="tl-dot"><img src="img/cook.svg" alt=""></span><span class="tl-what"><b>Cook dinner</b><span class="you">You</span></span><span class="tl-pts">+8</span></div>
+              <div class="tl-row" style="--t:#00B8A5"><span class="tl-time">8:55 PM</span><span class="tl-dot"><img src="img/dishes.svg" alt=""></span><span class="tl-what"><b>Dishes</b><span class="other">Jo</span></span><span class="tl-pts">+5</span></div>
+              <div class="tl-head"><b>Wednesday</b><span>You 18 · Jo 13</span></div>
+              <div class="tl-row" style="--t:#6155F5"><span class="tl-time">7:10 AM</span><span class="tl-dot"><img src="img/dog.svg" alt=""></span><span class="tl-what"><b>Walk the dog</b><span class="other">Jo</span></span><span class="tl-pts">+5</span></div>
+              <div class="tl-row" style="--t:#6155F5"><span class="tl-time">9:30 AM</span><span class="tl-dot"><img src="img/calendar.svg" alt=""></span><span class="tl-what"><b>Book the dentist</b><span class="you">You</span></span><span class="tl-pts">+5</span></div>
+              <div class="tl-row" style="--t:#CB30E0"><span class="tl-time">11:20 AM</span><span class="tl-dot"><img src="img/laundry.svg" alt=""></span><span class="tl-what"><b>Laundry</b><span class="you">You</span></span><span class="tl-pts">+8</span></div>
+              <div class="tl-row" style="--t:#0A84FF"><span class="tl-time">6:31 PM</span><span class="tl-dot"><img src="img/cook.svg" alt=""></span><span class="tl-what"><b>Cook dinner</b><span class="other">Jo</span></span><span class="tl-pts">+8</span></div>
+              <div class="tl-row" style="--t:#6155F5"><span class="tl-time">7:15 PM</span><span class="tl-dot"><img src="img/dog.svg" alt=""></span><span class="tl-what"><b>Walk the dog</b><span class="you">You</span></span><span class="tl-pts">+5</span></div>
+            </div>
+          </div>
+        </div>
+      </figure>
+      <div class="thanks" aria-hidden="true"><span class="dot" style="--t:#E0245E"><img src="img/heart.svg" alt=""></span><span><strong>+15 to Jo</strong><span>Deal with the contractor</span></span></div>
+    </div>
+    <div class="text">
+      <p class="eyebrow">Live with someone?</p>
+      <h2>Every point is a thank-you.</h2>
+      <p class="lead">Share Choretle with the people you live with by sending a link. Whatever anyone logs lands on everyone's timeline, in sync through iCloud. Give the big jobs more points — the contractor, the deep clean — as a way of saying thanks.</p>
+      <p class="lead" style="margin:0">Scroll back through a month and it reads like a gratitude journal: everything everyone did for the home.</p>
+    </div>
+  </div>
+</section>
+
+<!-- One tap -->
+<section id="how">
+  <div class="wrap split">
+    <div class="text">
+      <p class="eyebrow">Already have a system?</p>
+      <h2>Keep it. Choretle is the part that remembers.</h2>
+      <p class="lead" style="margin:0">Make a card for each chore — Dishes, Vacuum, Walk the dog. When it's done, tap the card. That's the whole job.</p>
+      <ul class="nolist">
+        <li><b>No</b>lists to plan, or due dates to set</li>
+        <li><b>No</b>account to make</li>
+        <li><b>No</b>remembering who did what, or when</li>
+      </ul>
+    </div>
+    <div class="art">
+      <div class="phone" role="group" aria-label="Try Choretle's board: tap a chore to log it">
+        <div class="screen">
+          <div class="island"></div>
+          <div class="ph-top">
+            <div class="ph-bar">
+              <span class="ph-btn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111114" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l-3 2"/></svg></span>
+              <span class="ph-word">Choretle</span>
+              <span class="ph-btn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111114" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></span>
+            </div>
+            <div class="ph-hello"><b>Welcome!</b><span><span id="total">64</span> points · November · 7 days left</span></div>
+            <div class="ph-grid" id="board">
+              <button type="button" class="ph-card" data-pts="8" style="--t:#0A84FF;--k:#0063D1"><span class="top"><span class="ic"><img src="img/cook.svg" alt=""></span><span class="pts">+8</span></span><span class="name">Cook dinner</span></button>
+              <button type="button" class="ph-card" data-pts="5" style="--t:#00B8A5;--k:#00796D"><span class="top"><span class="ic"><img src="img/dishes.svg" alt=""></span><span class="pts">+5</span></span><span class="name">Dishes</span></button>
+              <button type="button" class="ph-card" data-pts="10" style="--t:#6155F5;--k:#4A3FD6"><span class="top"><span class="ic"><img src="img/cart.svg" alt=""></span><span class="pts">+10</span></span><span class="name">Groceries</span></button>
+              <button type="button" class="ph-card" data-pts="8" style="--t:#CB30E0;--k:#9A1FAD"><span class="top"><span class="ic"><img src="img/laundry.svg" alt=""></span><span class="pts">+8</span></span><span class="name">Laundry</span></button>
+              <button type="button" class="ph-card" data-pts="3" style="--t:#00B5C8;--k:#00808C"><span class="top"><span class="ic"><img src="img/bins.svg" alt=""></span><span class="pts">+3</span></span><span class="name">Take out bins</span></button>
+              <button type="button" class="ph-card" data-pts="10" style="--t:#0A84FF;--k:#0063D1"><span class="top"><span class="ic"><img src="img/vacuum.svg" alt=""></span><span class="pts">+10</span></span><span class="name">Vacuum</span></button>
+              <button type="button" class="ph-card" data-pts="5" style="--t:#6155F5;--k:#4A3FD6"><span class="top"><span class="ic"><img src="img/dog.svg" alt=""></span><span class="pts">+5</span></span><span class="name">Walk the dog</span></button>
+              <button type="button" class="ph-card" data-pts="3" style="--t:#FF8D28;--k:#B85A00"><span class="top"><span class="ic"><img src="img/plants.svg" alt=""></span><span class="pts">+3</span></span><span class="name">Water plants</span></button>
+              <div class="ph-card add"><span class="ic" aria-hidden="true">+</span><span class="name">New chore</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="hint">Try it: tap a chore.</p>
+      <p class="hint" id="logged" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"></p>
+    </div>
+  </div>
+</section>
+
+<!-- Learns -->
+<section class="band-ink">
+  <div class="wrap split rev">
+    <div class="art">
+      <figure class="phone" style="margin:0" aria-label="Choretle notifications on a lock screen: a reminder to walk the dog, and the morning briefing">
+        <div class="screen">
+          <div class="island"></div>
+          <div class="lock">
+            <p class="date">Monday, November 30</p>
+            <p class="clock">12:00</p>
+            <div class="notes">
+              <div class="note"><img src="img/appicon.svg" alt=""><div><div class="row"><strong>Around now: Walk the dog</strong><span>now</span></div><p>Walk the dog: usually around 12pm</p></div></div>
+              <div class="note"><img src="img/appicon.svg" alt=""><div><div class="row"><strong>For today: Take out bins and Water plants</strong><span>8:00</span></div><p>Take out bins: usually Monday evenings · Water plants: last done 4 days ago</p></div></div>
+            </div>
+          </div>
+        </div>
+      </figure>
+    </div>
+    <div class="text">
+      <p class="eyebrow">Quietly clever</p>
+      <h2>It learns what's due, so you don't have to schedule it.</h2>
+      <p class="lead">After a few weeks of taps, Choretle knows your home's rhythm: the dog walked morning and evening, the bins on Mondays, the plants every four days. A morning briefing and a few reminders through the day mention what's usually due around then — never who ought to do it.</p>
+      <p class="lead" style="margin:0;font-size:17px;color:#D9C7B3">All of it is worked out on your phone. Nothing is sent anywhere to do it.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Privacy -->
+<section id="privacy" class="band-gold">
+  <div class="wrap policy-wrap">
+    <p class="eyebrow">Our privacy policy, in full</p>
+    <p class="policy">Choretle collects nothing: no accounts, no analytics, no ads, and nothing is ever sent to us. Your chores stay on your phone and in your own iCloud, where only the people you share a team with can see them.</p>
+    <p style="margin:28px 0 0;font-size:16px">That's it. <a href="privacy.html">The details</a> are short too.</p>
+  </div>
+</section>
+</main>
+
+<footer class="wrap">
+  <a class="brand" href="./"><img src="img/appicon.svg" alt="" width="28" height="28"><span>Choretle</span></a>
+  <span>For iPhone</span>
+  <nav aria-label="Footer"><a href="privacy.html">Privacy</a><a href="support.html">Support</a></nav>
+</footer>
+
+<script>
+(function () {
+  var total = document.getElementById('total');
+  var live = document.getElementById('logged');
+  var points = 64;
+  document.getElementById('board').addEventListener('click', function (e) {
+    var card = e.target.closest('button.ph-card');
+    if (!card) return;
+    var pts = Number(card.dataset.pts);
+    points += pts;
+    total.textContent = points;
+    var name = card.querySelector('.name').textContent;
+    live.textContent = name + ' logged.';
+    var ic = card.querySelector('.ic');
+    ic.classList.remove('bounce'); void ic.offsetWidth; ic.classList.add('bounce');
+    var old = card.querySelector('.rise'); if (old) old.remove();
+    var f = document.createElement('span');
+    f.className = 'rise'; f.setAttribute('aria-hidden', 'true'); f.textContent = '+' + pts;
+    card.appendChild(f);
+    setTimeout(function () { f.remove(); }, 950);
+  });
+})();
+</script>
+<!--
+  Release day (once https://apps.apple.com/app/id6711357287 resolves):
+  1. Uncomment the apple-itunes-app meta tag in <head>.
+  2. Replace each <span class="store"><small>Coming soon to the</small><b>App Store</b></span>
+     with <a class="store" href="https://apps.apple.com/app/id6711357287"><small>Download on the</small><b>App Store</b></a>
+     (or Apple's official badge artwork), and the nav's "Coming soon" pill with a link.
+-->
+</body>
+</html>
