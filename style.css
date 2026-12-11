@@ -16,6 +16,7 @@ img{display:block}
 .site-header nav a{text-decoration:none}
 .site-header nav a[aria-current="page"]{text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:3px;text-underline-offset:6px}
 .pill{background:var(--ink);color:var(--paper);padding:11px 18px;border-radius:999px;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+a.pill:hover{color:var(--paper);background:#000}
 footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px;padding-top:44px;padding-bottom:60px;font-size:15px;color:var(--muted)}
 footer .brand span{font-size:20px}
 footer nav{display:flex;gap:24px}

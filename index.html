@@ -11,8 +11,7 @@
 <link rel="icon" href="img/appicon.svg" type="image/svg+xml">
 <link rel="icon" href="img/icon-512.png" type="image/png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-<!-- On release day: uncomment the Smart App Banner, and turn the .store spans into links (see the note at the bottom of this file). -->
-<!-- <meta name="apple-itunes-app" content="app-id=6711357287"> -->
+<meta name="apple-itunes-app" content="app-id=6711357287">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Choretle">
 <meta property="og:url" content="https://choretle.app/">
@@ -68,6 +67,7 @@ section{padding:112px 0}
 .site-header nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;font-size:15px;font-weight:500}
 .site-header nav a{text-decoration:none}
 .pill{background:var(--ink);color:var(--paper);padding:11px 18px;border-radius:999px;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+a.pill:hover{color:var(--paper);background:#000}
 
 /* Hero */
 .hero{padding:40px 0 104px}
@@ -195,7 +195,7 @@ footer nav{display:flex;gap:24px}
     <a href="#how">How it works</a>
     <a href="#privacy">Privacy</a>
     <a href="support.html">Support</a>
-    <span class="pill">Coming soon</span>
+    <a class="pill" href="https://apps.apple.com/app/id6711357287">Get the app</a>
   </nav>
 </header>
 
@@ -208,7 +208,7 @@ footer nav{display:flex;gap:24px}
       <h1>Housework, <span class="mark">noticed.</span></h1>
       <p class="lead">Tap a card when something's done. Choretle keeps a private record of the work that keeps a home running — the dishes, the laundry, the call to the plumber — so none of it goes unseen. For one person or a whole household.</p>
       <div class="ctas">
-        <span class="store"><small>Coming soon to the</small><b>App Store</b></span>
+        <a class="store" href="https://apps.apple.com/app/id6711357287"><small>Download on the</small><b>App Store</b></a>
         <a href="#privacy">Our privacy policy is two sentences →</a>
       </div>
     </div>
@@ -417,12 +417,5 @@ footer nav{display:flex;gap:24px}
   });
 })();
 </script>
-<!--
-  Release day (once https://apps.apple.com/app/id6711357287 resolves):
-  1. Uncomment the apple-itunes-app meta tag in <head>.
-  2. Replace each <span class="store"><small>Coming soon to the</small><b>App Store</b></span>
-     with <a class="store" href="https://apps.apple.com/app/id6711357287"><small>Download on the</small><b>App Store</b></a>
-     (or Apple's official badge artwork), and the nav's "Coming soon" pill with a link.
--->
 </body>
 </html>
